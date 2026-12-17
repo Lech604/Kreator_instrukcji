@@ -109,11 +109,11 @@ function buildPrintHTML(){
     +'<td style="padding:8px 12px;border:1px solid #d1d5db;vertical-align:top">'+objSection+'</td></tr>'
 
     // Daty
-    +'<tr><td style="background:#f0f2f5;font-weight:700;padding:8px 12px;border:1px solid #d1d5db;font-size:10pt">Daty realizacji</td>'
+    +'<tr><td style="background:#f0f2f5;font-weight:700;padding:8px 12px;border:1px solid #d1d5db;font-size:10pt">Termin realizacji</td>'
     +'<td style="padding:8px 12px;border:1px solid #d1d5db">'
     +'Rozpoczęcie: <strong>'+fmtDate(d.dataStart)+'</strong>&nbsp;&nbsp;&nbsp;'
     +'Zakończenie: <strong>'+fmtDate(d.dataEnd)+'</strong>'
-    +(d.nrZlecenia?'&nbsp;&nbsp;&nbsp;Nr zlecenia: <strong>'+escHtml(d.nrZlecenia)+'</strong>':'')
+    +(d.nrZlecenia?'&nbsp;&nbsp;&nbsp;Oferta nr: <strong>'+escHtml(d.nrZlecenia)+'</strong>':'')
     +'</td></tr>'
 
     +'</table>'
@@ -465,7 +465,7 @@ async function exportDOCX(){
     var datesVal = txt('Rozpoczęcie: ',false)+'<w:r><w:rPr><w:b/></w:rPr><w:t>'+ex(d.dataStart?d.dataStart.split('-').reverse().join('.'):'___')+'</w:t></w:r>'
       +'<w:r><w:t xml:space="preserve">   Zakończenie: </w:t></w:r>'
       +'<w:r><w:rPr><w:b/></w:rPr><w:t>'+ex(d.dataEnd?d.dataEnd.split('-').reverse().join('.'):'___')+'</w:t></w:r>'
-      +(d.nrZlecenia?'<w:r><w:t xml:space="preserve">   Nr zlecenia: </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>'+ex(d.nrZlecenia)+'</w:t></w:r>':'');
+      +(d.nrZlecenia?'<w:r><w:t xml:space="preserve">   Oferta nr: </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>'+ex(d.nrZlecenia)+'</w:t></w:r>':'');
 
     var tblBorders = '<w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="374151"/>'
       +'<w:left w:val="single" w:sz="4" w:space="0" w:color="374151"/>'
@@ -480,7 +480,7 @@ async function exportDOCX(){
       +row('Dane zgłaszającego', zglVal)
       +(odb?row('Zamawiający', odbVal):'')
       +row('Dane obiektu', objVal)
-      +row('Daty realizacji', datesVal)
+      +row('Termin realizacji', datesVal)
       +'</w:tbl>';
 
     // Pola opisowe — jako akapity POZA tabelą (patrz flowParas powyżej)
