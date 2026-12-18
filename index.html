@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kreatory Instrukcji</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #111827;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #1e293b;
+      color: #fff;
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    header .logo { font-size: 26px; }
+    header h1 { font-size: 17px; font-weight: 700; letter-spacing: -.3px; }
+    header p  { font-size: 11px; color: #94a3b8; }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      gap: 16px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1e293b;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: #64748b;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1180px;
+      width: 100%;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform .15s, box-shadow .15s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,.1), 0 16px 40px rgba(0,0,0,.1);
+    }
+
+    .card-icon {
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .card-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 4px;
+    }
+    .card-features li {
+      font-size: 12px;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-features li::before {
+      content: '✓';
+      color: #16a34a;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 8px;
+      transition: background .15s;
+    }
+
+    .card-k1  { border-top: 4px solid #2563eb; }
+    .card-k1 .card-btn { background: #2563eb; color: #fff; }
+    .card-k1 .card-btn:hover { background: #1d4ed8; }
+
+    .card-k2  { border-top: 4px solid #7c3aed; }
+    .card-k2 .card-btn { background: #7c3aed; color: #fff; }
+    .card-k2 .card-btn:hover { background: #6d28d9; }
+
+    .card-k3  { border-top: 4px solid #16a34a; }
+    .card-k3 .card-btn { background: #16a34a; color: #fff; }
+    .card-k3 .card-btn:hover { background: #15803d; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 640px) {
+      .cards { grid-template-columns: 1fr; }
+      .hero-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">💡</div>
+  <div>
+    <h1>Kreatory Instrukcji</h1>
+    <p>Wybierz kreator odpowiedni dla Twojego zadania</p>
+  </div>
+</header>
+
+<main>
+  <div class="hero-title">Który kreator chcesz uruchomić?</div>
+  <p class="hero-sub">Wszystkie kreatory działają w przeglądarce, zapisują dane automatycznie i eksportują do PDF i DOCX.</p>
+
+  <div class="cards">
+
+    <a href="kreator1/" class="card card-k1">
+      <div class="card-icon">📋</div>
+      <div class="card-title">Kreator instrukcji<br>krok po kroku</div>
+      <p class="card-desc">Twórz czytelne instrukcje krok po kroku z opisami, zdjęciami i podpisami. Idealne do dokumentacji technicznej, procedur i poradników.</p>
+      <ul class="card-features">
+        <li>Kroki z opisem i zdjęciami</li>
+        <li>Drag &amp; drop kolejności</li>
+        <li>4 szablony kolorystyczne</li>
+        <li>Eksport PDF i DOCX</li>
+        <li>Autosave (pamięć przeglądarki)</li>
+      </ul>
+      <span class="card-btn">Otwórz kreator →</span>
+    </a>
+
+    <a href="https://lech604.github.io/kreator_v2/" class="card card-k2">
+      <div class="card-icon">🎛</div>
+      <div class="card-title">Kreator instrukcji<br>sterowania oświetleniem</div>
+      <p class="card-desc">Twórz instrukcje obsługi paneli DALI, KNX, WAGO i innych systemów. Konfiguruj klawisze, sensory i scenariusze.</p>
+      <ul class="card-features">
+        <li>Panele z klawiszami (K1–K8+)</li>
+        <li>Typy akcji: Włącz, Scena, UP/DOWN</li>
+        <li>Sensory i czujniki</li>
+        <li>Zdjęcia przycisków i rzut pomieszczenia</li>
+        <li>Eksport PDF i DOCX</li>
+      </ul>
+      <span class="card-btn">Otwórz kreator →</span>
+    </a>
+
+    <a href="protokol-serwisowy/" class="card card-k3">
+      <div class="card-icon">🔧</div>
+      <div class="card-title">Kreator protokołu<br>serwisowego</div>
+      <p class="card-desc">Twórz protokoły wykonania usług serwisowych z danymi zgłaszającego, opisem prac, zdjęciami i podpisami stron. Gotowe do wystawienia faktury VAT.</p>
+      <ul class="card-features">
+        <li>Dane zgłaszającego i obiektu</li>
+        <li>Opis prac, materiałów i zaleceń</li>
+        <li>Dokumentacja fotograficzna</li>
+        <li>Eksport PDF i DOCX</li>
+        <li>Autosave (pamięć przeglądarki)</li>
+      </ul>
+      <span class="card-btn">Otwórz kreator →</span>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  Kreatory Instrukcji &nbsp;|&nbsp; lech604.github.io
+</footer>
+
+</body>
+</html>
