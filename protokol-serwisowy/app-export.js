@@ -76,9 +76,12 @@ function buildPrintHTML(){
   return '<div style="font-family:Arial,sans-serif;font-size:11pt;color:#000;max-width:800px;margin:0 auto;padding-right:10px;box-sizing:border-box">'
 
     // Header
-    +'<div class="avoid-break-after" style="background:#1a1a2e;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;margin-bottom:0">'
+    +'<div class="avoid-break-after" style="background:#1a1a2e;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;margin-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px">'
+    +'<div>'
     +'<div style="font-size:18pt;font-weight:700">Protokół wykonania usługi</div>'
     +'<div style="font-size:10pt;color:#e8b84b;margin-top:4px">Prolight Solutions Sp. z o.o.</div>'
+    +'</div>'
+    +(typeof LOGO_DARK_BG !== 'undefined' ? '<img src="'+LOGO_DARK_BG+'" alt="Prolight Solutions" style="height:56px;width:auto;flex-shrink:0">' : '')
     +'</div>'
 
     // Table
@@ -433,13 +436,39 @@ async function exportDOCX(){
     var imageFiles=[], rid=20;
     var body='';
 
-    // Title
-    body+='<w:p><w:pPr><w:spacing w:after="100"/>'
-      +'<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="1A1A2E"/></w:pBdr></w:pPr>'
+    // Title + logo: tabela bez ramek (tytuł po lewej, logo po prawej), linia pod spodem
+    var logoCell = '';
+    if (typeof LOGO_LIGHT_BG !== 'undefined') {
+      var logoRId = 'rId'+rid; rid++;
+      imageFiles.push({rId:logoRId, ext:'png', data:LOGO_LIGHT_BG.split(',')[1], idx:'logo'});
+      var lcx = 1296000, lcy = Math.round(1296000/LOGO_RATIO); // szer. 3,6 cm
+      logoCell = '<w:tc><w:tcPr><w:tcW w:w="2638" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
+        +'<w:p><w:pPr><w:jc w:val="right"/><w:spacing w:after="60"/></w:pPr><w:r><w:drawing>'
+        +'<wp:inline><wp:extent cx="'+lcx+'" cy="'+lcy+'"/>'
+        +'<wp:docPr id="'+rid+'" name="logo"/>'
+        +'<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+        +'<pic:pic><pic:nvPicPr><pic:cNvPr id="'+rid+'" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr>'
+        +'<pic:blipFill><a:blip r:embed="'+logoRId+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+        +'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+lcx+'" cy="'+lcy+'"/></a:xfrm>'
+        +'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+        +'</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p></w:tc>';
+      rid++;
+    }
+    body+='<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/>'
+      +'<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:right w:val="nil"/>'
+      +'<w:bottom w:val="single" w:sz="6" w:space="0" w:color="1A1A2E"/>'
+      +'<w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>'
+      +'<w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar>'
+      +'</w:tblPr>'
+      +'<w:tblGrid><w:gridCol w:w="'+(logoCell?7000:9638)+'"/>'+(logoCell?'<w:gridCol w:w="2638"/>':'')+'</w:tblGrid>'
+      +'<w:tr><w:tc><w:tcPr><w:tcW w:w="'+(logoCell?7000:9638)+'" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
+      +'<w:p><w:pPr><w:spacing w:after="60"/></w:pPr>'
       +'<w:r><w:rPr><w:b/><w:sz w:val="40"/><w:color w:val="1A1A2E"/></w:rPr>'
-      +'<w:t>Protokół wykonania usługi</w:t></w:r></w:p>';
-    body+='<w:p><w:r><w:rPr><w:sz w:val="20"/><w:color w:val="7C6A1E"/></w:rPr>'
-      +'<w:t>Prolight Solutions Sp. z o.o.</w:t></w:r></w:p>';
+      +'<w:t>Protokół wykonania usługi</w:t></w:r></w:p>'
+      +'<w:p><w:pPr><w:spacing w:after="100"/></w:pPr><w:r><w:rPr><w:sz w:val="20"/><w:color w:val="7C6A1E"/></w:rPr>'
+      +'<w:t>Prolight Solutions Sp. z o.o.</w:t></w:r></w:p></w:tc>'
+      +logoCell
+      +'</w:tr></w:tbl>';
     body+='<w:p><w:pPr><w:spacing w:after="200"/></w:pPr></w:p>';
 
     // Table
